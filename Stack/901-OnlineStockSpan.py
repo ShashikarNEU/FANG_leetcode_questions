@@ -6,14 +6,15 @@ class StockSpanner:
 
     def __init__(self):
         self.stack = []
-        
+
     def next(self, price: int) -> int:
-        stock = 1
+        price_span = 1
         while self.stack and self.stack[-1][0] <= price:
-            stock += self.stack[-1][1]
-            self.stack.pop()
-        self.stack.append((price,stock))
-        return stock
+            stack_price, stack_span = self.stack.pop()
+            price_span += stack_span
+
+        self.stack.append([price, price_span])
+        return price_span
         
 # Your StockSpanner object will be instantiated and called as such:
 # obj = StockSpanner()

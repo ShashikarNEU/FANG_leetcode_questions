@@ -19,3 +19,23 @@ class Solution:
                 stack.append(curr)
         
         return "/" + "/".join(stack)
+
+class Solution:
+    def simplifyPath(self, path: str) -> str:
+        stack = []
+        directories = path.split("/")
+
+        for folder in directories:
+            if folder == '' or folder == '.':
+                continue
+            
+            if folder == '..' and stack:
+                stack.pop()
+                continue
+            
+            if folder == '..' and not stack:
+                continue
+            
+            stack.append(folder)
+            
+        return "/" + "/".join(stack)
