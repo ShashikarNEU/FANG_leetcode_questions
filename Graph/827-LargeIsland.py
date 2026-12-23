@@ -55,6 +55,75 @@ class Solution:
         
         return max_area
 
+# Other Attempt
+class Solution:
+    def largestIsland(self, grid: list[list[int]]) -> int:
+        ROW = len(grid)
+        COL = len(grid[0])
+        areasHashMap = defaultdict(int) # island_id, area
+        directions = [[1,0],[0,1],[-1,0],[0,-1]]
+
+        def dfs(row,col, island_id):
+            if grid[row][col] == island_id:
+                return 0
+        
+            grid[row][col] = island_id
+
+            area = 1
+
+            for r,c in directions:
+                new_r, new_c = row + r, col + c
+                if new_r < 0 or new_r >= ROW or new_c < 0 or new_c >= COL or grid[new_r][new_c] == 0:
+                    continue
+                area += dfs(new_r, new_c, island_id)
+            
+            return area
+        
+        # Marking every island with an island_id and storing it in a hashmap
+        island_id = 2 # 1,0 are already taken
+        for r in range(ROW):
+            for c in range(COL):
+                if grid[r][c] == 1:
+                    area = dfs(r, c, island_id)
+                    areasHashMap[island_id] = area
+                    island_id+=1
+        
+        max_area = max(areasHashMap.values()) if areasHashMap else 0 # edge case based on example 3
+        
+        for r in range(ROW):
+            for c in range(COL):
+                is_there = set()
+                if grid[r][c] == 0:
+                    total_area = 1
+                    for row,col in directions:
+                        new_r, new_c = row + r, col + c
+                        if new_r < 0 or new_r >= ROW or new_c < 0 or new_c >= COL or grid[new_r][new_c] in is_there:
+                            continue
+                        island_id = grid[new_r][new_c]
+                        is_there.add(island_id)
+                        area = areasHashMap[island_id]
+                        total_area += area
+                    max_area = max(total_area, max_area)
+        
+        return max_area
+
+
+
+
+
+
+                
+
+                
+
+
+
+            
+
+
+
+        
+
 
 
         

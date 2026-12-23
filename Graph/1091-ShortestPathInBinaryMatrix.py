@@ -35,6 +35,47 @@ class Solution:
         
         return -1
 
+# Follow Up: if you want the path also, use hashmap and record hashmap[node] = parent, take only the first value.
+# then, go from rol-1, col-1 to 0,0 whose parents is None then reverse the path arr
+
+def shortestPathCoordinates(grid: list[list[int]]) -> list[tuple[int, int]]:
+    ROW = len(grid)
+    COL = len(grid[0])
+    if grid[0][0] == 1 or grid[ROW - 1][COL - 1] == 1:
+        return []
+
+    directions = [
+        (1, 0), (0, 1), (-1, 0), (0, -1),
+        (1, 1), (-1, 1), (1, -1), (-1, -1),
+    ]
+    queue = deque([(0, 0)])
+    parent: dict[tuple[int, int], tuple[int, int] | None] = {(0, 0): None}
+
+    while queue:
+        row, col = queue.popleft()
+
+        if row == ROW - 1 and col == COL - 1:
+            path: list[tuple[int, int]] = []
+            curr: tuple[int, int] | None = (row, col)
+            while curr is not None:
+                path.append(curr)
+                curr = parent[curr]
+            path.reverse()
+            return path
+
+        for dr, dc in directions:
+            new_r, new_c = row + dr, col + dc
+            if (
+                0 <= new_r < ROW
+                and 0 <= new_c < COL
+                and (new_r, new_c) not in parent
+                and grid[new_r][new_c] == 0
+            ):
+                parent[(new_r, new_c)] = (row, col)
+                queue.append((new_r, new_c))
+
+    return []
+
 
 
         
